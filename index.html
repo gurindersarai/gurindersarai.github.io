@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gurinderjit Singh — Full Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy: #0A1628;
+  --navy2: #112240;
+  --navy3: #1D3461;
+  --accent: #4FC3F7;
+  --accent2: #81D4FA;
+  --gold: #FFC947;
+  --soft: #CDD6F4;
+  --muted: #8892B0;
+  --card: #112240;
+  --text: #E6EDF3;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--navy);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 2.5rem;
+  background: rgba(10,22,40,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(79,195,247,0.12);
+}
+.nav-logo {
+  font-family: 'DM Mono', monospace;
+  color: var(--accent);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-size: 13px; color: var(--muted); text-decoration: none;
+  letter-spacing: 0.06em; font-weight: 500; text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 8rem 2.5rem 4rem;
+  max-width: 900px;
+  position: relative;
+}
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 14px; color: var(--accent);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.08em;
+}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 300;
+  line-height: 1.05;
+  color: #E6EDF3;
+  margin-bottom: 1rem;
+}
+.hero h1 em { color: var(--accent); font-style: italic; }
+.hero-sub {
+  font-size: 1.15rem; color: var(--muted);
+  max-width: 540px; margin-bottom: 2.5rem;
+  line-height: 1.8;
+}
+.hero-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 3rem; }
+.tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px; padding: 5px 14px;
+  border: 1px solid rgba(79,195,247,0.3);
+  color: var(--accent2); border-radius: 100px;
+  letter-spacing: 0.04em;
+}
+.cta-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-primary {
+  padding: 0.8rem 2rem;
+  background: var(--accent);
+  color: var(--navy);
+  font-weight: 500; font-size: 14px;
+  border: none; border-radius: 6px;
+  cursor: pointer; text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+.btn-outline {
+  padding: 0.8rem 2rem;
+  border: 1px solid rgba(79,195,247,0.4);
+  color: var(--accent); background: transparent;
+  font-size: 14px; font-weight: 500;
+  border-radius: 6px; cursor: pointer; text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+.btn-outline:hover { background: rgba(79,195,247,0.08); transform: translateY(-2px); }
+
+.hero-stats {
+  display: flex; gap: 3rem; padding-top: 4rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.stat-num {
+  font-family: 'Fraunces', serif;
+  font-size: 2.5rem; color: var(--accent);
+  font-weight: 600; line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-label { font-size: 12px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* SECTIONS */
+section { padding: 6rem 2.5rem; }
+.section-inner { max-width: 1000px; margin: 0 auto; }
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px; color: var(--accent);
+  letter-spacing: 0.14em; text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 300; color: var(--text);
+  margin-bottom: 3rem;
+  line-height: 1.2;
+}
+
+/* SKILLS */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+.skill-card {
+  background: var(--card);
+  border: 1px solid rgba(79,195,247,0.1);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: border-color 0.25s, transform 0.2s;
+}
+.skill-card:hover { border-color: rgba(79,195,247,0.35); transform: translateY(-4px); }
+.skill-card-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px; color: var(--accent);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.skill-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.skill-pill {
+  font-size: 12px; padding: 4px 10px;
+  background: rgba(79,195,247,0.07);
+  color: var(--soft); border-radius: 4px;
+  border: 1px solid rgba(79,195,247,0.15);
+}
+
+/* EXPERIENCE */
+.exp-list { display: flex; flex-direction: column; gap: 0; position: relative; }
+.exp-list::before {
+  content: '';
+  position: absolute; left: 7px; top: 8px; bottom: 8px;
+  width: 1px; background: rgba(79,195,247,0.15);
+}
+.exp-item {
+  display: grid; grid-template-columns: 1fr;
+  padding-left: 2.5rem; padding-bottom: 2.5rem; position: relative;
+}
+.exp-item::before {
+  content: '';
+  position: absolute; left: 0; top: 8px;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--navy);
+}
+.exp-period {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px; color: var(--accent);
+  letter-spacing: 0.06em; margin-bottom: 4px;
+}
+.exp-role { font-size: 1.1rem; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+.exp-company { font-size: 14px; color: var(--muted); margin-bottom: 0.8rem; }
+.exp-bullets { list-style: none; }
+.exp-bullets li {
+  font-size: 14px; color: var(--muted);
+  padding: 3px 0 3px 16px;
+  position: relative;
+}
+.exp-bullets li::before {
+  content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 11px; top: 5px;
+}
+
+/* PROJECTS */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+.project-card {
+  background: var(--card);
+  border: 1px solid rgba(79,195,247,0.08);
+  border-radius: 12px;
+  padding: 1.5rem 1.75rem;
+  display: flex; flex-direction: column; gap: 0.8rem;
+  transition: border-color 0.25s, transform 0.2s;
+}
+.project-card:hover { border-color: rgba(79,195,247,0.3); transform: translateY(-5px); }
+.project-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.project-icon {
+  font-size: 22px;
+  width: 42px; height: 42px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(79,195,247,0.08);
+  border-radius: 8px;
+}
+.project-link {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; color: var(--accent);
+  text-decoration: none;
+}
+.project-link:hover { color: var(--accent2); }
+.project-name { font-size: 1rem; font-weight: 500; color: var(--text); }
+.project-desc { font-size: 13px; color: var(--muted); line-height: 1.7; flex: 1; }
+.project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.stack-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; padding: 3px 8px;
+  border: 1px solid rgba(79,195,247,0.2);
+  color: var(--muted); border-radius: 4px;
+}
+
+/* UPWORK TIPS */
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+.tip-card {
+  background: var(--card);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  padding: 1.25rem 1.5rem;
+}
+.tip-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; color: var(--accent);
+  letter-spacing: 0.1em; margin-bottom: 0.5rem;
+}
+.tip-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 0.4rem; }
+.tip-text { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* PLATFORMS */
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+.platform-card {
+  background: var(--card);
+  border: 1px solid rgba(79,195,247,0.08);
+  border-radius: 12px;
+  padding: 1.4rem;
+  transition: border-color 0.2s;
+}
+.platform-card:hover { border-color: rgba(79,195,247,0.25); }
+.platform-name { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+.platform-badge {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; padding: 2px 8px;
+  border-radius: 100px; margin-bottom: 10px;
+}
+.badge-hot { background: rgba(255,201,71,0.15); color: var(--gold); border: 1px solid rgba(255,201,71,0.3); }
+.badge-good { background: rgba(79,195,247,0.1); color: var(--accent); border: 1px solid rgba(79,195,247,0.25); }
+.platform-desc { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+
+/* CONTACT */
+.contact-grid { display: flex; gap: 1rem; flex-wrap: wrap; }
+.contact-card {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--card);
+  border: 1px solid rgba(79,195,247,0.1);
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.15s;
+}
+.contact-card:hover { border-color: rgba(79,195,247,0.4); transform: translateY(-2px); }
+.contact-icon { font-size: 18px; }
+.contact-info-label { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; letter-spacing: 0.06em; }
+.contact-info-val { font-size: 14px; font-weight: 500; color: var(--text); }
+
+footer {
+  padding: 2rem 2.5rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  text-align: center;
+  font-size: 12px; color: var(--muted);
+  font-family: 'DM Mono', monospace; letter-spacing: 0.06em;
+}
+
+/* BG decoration */
+.hero-bg {
+  position: fixed; top: 0; right: 0;
+  width: 600px; height: 600px;
+  background: radial-gradient(ellipse at top right, rgba(79,195,247,0.05) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+.hero { position: relative; z-index: 1; }
+
+@media (max-width: 600px) {
+  .hero-stats { gap: 1.5rem; }
+  nav { padding: 1rem 1.25rem; }
+  .nav-links { gap: 1.2rem; }
+  section { padding: 4rem 1.25rem; }
+  .hero { padding: 6rem 1.25rem 3rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero-bg"></div>
+
+<nav>
+  <span class="nav-logo">G.SINGH</span>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#getwork">Get Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">// Available for freelance & full-time</p>
+  <h1>Full Stack<br/><em>Developer</em></h1>
+  <p class="hero-sub">6+ years building web applications, APIs, mobile apps, and e-commerce platforms. From Laravel backends to React Native apps — I ship complete products.</p>
+  <div class="hero-tags">
+    <span class="tag">Laravel</span>
+    <span class="tag">PHP</span>
+    <span class="tag">ReactJS</span>
+    <span class="tag">React Native</span>
+    <span class="tag">REST APIs</span>
+    <span class="tag">OpenCart</span>
+    <span class="tag">WordPress</span>
+    <span class="tag">Linux Server</span>
+    <span class="tag">MySQL</span>
+    <span class="tag">WebSockets</span>
+  </div>
+  <div class="cta-row">
+    <a href="mailto:gurindersarai1992@gmail.com" class="btn-primary">Hire Me</a>
+    <a href="#projects" class="btn-outline">View Projects</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div>
+      <div class="stat-num">50+</div>
+      <div class="stat-label">Projects Delivered</div>
+    </div>
+    <div>
+      <div class="stat-num">4</div>
+      <div class="stat-label">Companies</div>
+    </div>
+    <div>
+      <div class="stat-num">15+</div>
+      <div class="stat-label">Technologies</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-label">// What I build with</p>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-title">Backend</div>
+        <div class="skill-pills">
+          <span class="skill-pill">PHP</span><span class="skill-pill">Laravel</span>
+          <span class="skill-pill">CodeIgniter</span><span class="skill-pill">OpenCart</span>
+          <span class="skill-pill">Bagisto</span><span class="skill-pill">WordPress</span>
+          <span class="skill-pill">Joomla</span><span class="skill-pill">REST API</span>
+          <span class="skill-pill">JWT</span><span class="skill-pill">WebSockets</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Frontend</div>
+        <div class="skill-pills">
+          <span class="skill-pill">ReactJS</span><span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">jQuery</span><span class="skill-pill">HTML5</span>
+          <span class="skill-pill">CSS3</span><span class="skill-pill">Bootstrap</span>
+          <span class="skill-pill">TailwindCSS</span><span class="skill-pill">Blade</span>
+          <span class="skill-pill">Twig</span><span class="skill-pill">AJAX</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Mobile & State</div>
+        <div class="skill-pills">
+          <span class="skill-pill">React Native</span><span class="skill-pill">Redux</span>
+          <span class="skill-pill">Mobile API Integration</span>
+          <span class="skill-pill">Push Notifications</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Database & Server</div>
+        <div class="skill-pills">
+          <span class="skill-pill">MySQL</span><span class="skill-pill">Linux Server</span>
+          <span class="skill-pill">Git / GitHub</span><span class="skill-pill">cPanel</span>
+          <span class="skill-pill">SSL</span><span class="skill-pill">Cron Jobs</span>
+          <span class="skill-pill">Deployment</span><span class="skill-pill">MVC</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background: rgba(17,34,64,0.4);">
+  <div class="section-inner">
+    <p class="section-label">// Career timeline</p>
+    <h2 class="section-title">Work Experience</h2>
+    <div class="exp-list">
+      <div class="exp-item">
+        <div class="exp-period">Sep 2023 — Present</div>
+        <div class="exp-role">Full Stack Developer</div>
+        <div class="exp-company">PillerSoft Technologies · Full-time</div>
+        <ul class="exp-bullets">
+          <li>Built and maintained 13+ web projects — Laravel, CodeIgniter, OpenCart, Bagisto, Joomla, WordPress.</li>
+          <li>Developed REST APIs for mobile apps (React Native) and third-party integrations.</li>
+          <li>Managed Linux servers: SSL, deployments, cron jobs, performance tuning.</li>
+          <li>Delivered full-stack on projects: Flash, Gijima, SYA, Vaye, IPHC, Artisan, Camperkitz, djambo, batizzy, m.impot, safenest, toptier, pillersoft_admin.</li>
+        </ul>
+      </div>
+      <div class="exp-item">
+        <div class="exp-period">Feb 2023 — Aug 2023</div>
+        <div class="exp-role">Full Stack Developer (Freelance)</div>
+        <div class="exp-company">Upwork · Remote</div>
+        <ul class="exp-bullets">
+          <li>Delivered diverse client projects with Laravel, OpenCart, CodeIgniter, and ReactJS.</li>
+          <li>Built React Native apps with Redux; integrated REST APIs end-to-end.</li>
+        </ul>
+      </div>
+      <div class="exp-item">
+        <div class="exp-period">Jan 2019 — Oct 2022</div>
+        <div class="exp-role">Web Developer</div>
+        <div class="exp-company">Iniz Solutions · Jalandhar, Punjab</div>
+        <ul class="exp-bullets">
+          <li>PHP backend with CodeIgniter, OpenCart, Laravel. REST API development and frontend integration.</li>
+          <li>Built Fashionatmak — multi-seller e-commerce platform (Myntra-style) with JWT mobile APIs.</li>
+        </ul>
+      </div>
+      <div class="exp-item">
+        <div class="exp-period">Jun 2017 — Dec 2018</div>
+        <div class="exp-role">Web Developer</div>
+        <div class="exp-company">Cloud Ultra Technologies · Jalandhar, Punjab</div>
+        <ul class="exp-bullets">
+          <li>PHP web apps using CodeIgniter, Bootstrap, jQuery. Frontend and backend development.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-label">// Selected work</p>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">📊</div>
+          <a href="http://tastelink.pillersofttechnologies.com/admin/login" target="_blank" class="project-link">↗ Live</a>
+        </div>
+        <div class="project-name">Flash — Survey Rewards</div>
+        <div class="project-desc">Users earn rewards by completing surveys with valid data. Full admin panel for survey management, users, rewards, and transactions.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Laravel</span><span class="stack-tag">Bootstrap 5</span><span class="stack-tag">REST API</span><span class="stack-tag">MySQL</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">🍽️</div>
+          <a href="http://mathagijima.com/vendor/login" target="_blank" class="project-link">↗ Live</a>
+        </div>
+        <div class="project-name">Gijima — Event Food Delivery</div>
+        <div class="project-desc">Four-role system: Customer, Vendor, Delivery Boy, Admin — each with their own app/panel. Managed delivery and order workflows.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Laravel</span><span class="stack-tag">jQuery</span><span class="stack-tag">Bootstrap 5</span><span class="stack-tag">REST API</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">🔧</div>
+          <a href="https://depannages.syaenterprise.com/admin/login" target="_blank" class="project-link">↗ Live</a>
+        </div>
+        <div class="project-name">SYA — Service Booking</div>
+        <div class="project-desc">Book plumbers, electricians, cleaners, mechanics. Real-time updates, professional management panel, and admin dashboard.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Laravel</span><span class="stack-tag">Bootstrap 5</span><span class="stack-tag">REST API</span><span class="stack-tag">Linux</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">🏘️</div>
+          <a href="http://vaye.app" target="_blank" class="project-link">↗ Live</a>
+        </div>
+        <div class="project-name">Vaye — Property Platform</div>
+        <div class="project-desc">Buy/sell properties via app. Verificator and authenticator panels, full admin control over user data and listings.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Laravel</span><span class="stack-tag">MySQL</span><span class="stack-tag">Linux</span><span class="stack-tag">REST API</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">⛪</div>
+          <a href="https://iphc.azurewebsites.net/superadmin/login" target="_blank" class="project-link">↗ Live</a>
+        </div>
+        <div class="project-name">IPHC — Church Management</div>
+        <div class="project-desc">20+ admin roles with per-user API access control. Separate panels with granular functionality access for admins and sub-admins.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Laravel</span><span class="stack-tag">MySQL</span><span class="stack-tag">REST API</span><span class="stack-tag">Role Management</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">📱</div>
+        </div>
+        <div class="project-name">Social Media App</div>
+        <div class="project-desc">Full-featured social platform with user auth, feeds, real-time chat via WebSockets, and complete state management.</div>
+        <div class="project-stack">
+          <span class="stack-tag">React Native</span><span class="stack-tag">Redux</span><span class="stack-tag">Laravel</span><span class="stack-tag">WebSockets</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">🛍️</div>
+        </div>
+        <div class="project-name">Fashionatmak — Multi-Seller Store</div>
+        <div class="project-desc">Myntra-style multi-vendor e-commerce. JWT-secured mobile APIs, full backend + seller management.</div>
+        <div class="project-stack">
+          <span class="stack-tag">OpenCart</span><span class="stack-tag">PHP</span><span class="stack-tag">JWT</span><span class="stack-tag">jQuery</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">🏄</div>
+          <a href="https://www.madeirasurfcenter.com" target="_blank" class="project-link">↗ Live</a>
+        </div>
+        <div class="project-name">Madeira Surf Center</div>
+        <div class="project-desc">Surf school booking and content website for a client in Madeira, Portugal.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Laravel</span><span class="stack-tag">Blade</span><span class="stack-tag">CSS</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">🛒</div>
+        </div>
+        <div class="project-name">Tictapp — Seller Marketplace</div>
+        <div class="project-desc">Sellers register, create stores, and list products. Full backend + HTML Twig templating.</div>
+        <div class="project-stack">
+          <span class="stack-tag">OpenCart</span><span class="stack-tag">PHP</span><span class="stack-tag">Twig</span><span class="stack-tag">jQuery</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-label">// Let's work together</p>
+    <h2 class="section-title">Get in Touch</h2>
+    <p style="color: var(--muted); font-size: 15px; margin-bottom: 2rem; max-width: 480px;">Open to freelance projects, full-time roles, and remote work. Based in Punjab, India — willing to relocate.</p>
+    <div class="contact-grid">
+      <a href="mailto:gurindersarai1992@gmail.com" class="contact-card">
+        <span class="contact-icon">✉</span>
+        <div>
+          <div class="contact-info-label">Email</div>
+          <div class="contact-info-val">gurindersarai1992@gmail.com</div>
+        </div>
+      </a>
+      <a href="tel:+919915325243" class="contact-card">
+        <span class="contact-icon">📞</span>
+        <div>
+          <div class="contact-info-label">Phone / WhatsApp</div>
+          <div class="contact-info-val">+91 99153 25243</div>
+        </div>
+      </a>
+      <div class="contact-card">
+        <span class="contact-icon">📍</span>
+        <div>
+          <div class="contact-info-label">Location</div>
+          <div class="contact-info-val">Punjab, India · Open to Relocation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Gurinderjit Singh · Full Stack Developer · Built with ❤ for freelance and beyond
+</footer>
+
+</body>
+</html>

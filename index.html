@@ -4,6 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Gurinderjit Singh — Full Stack Developer</title>
+<meta name="description" content="Full Stack Developer with 8+ years building Laravel and React applications, including AI-powered features: image recognition, voice generation and automated content pipelines."/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
 <style>
 :root {
@@ -242,6 +243,13 @@ section { padding: 6rem 2.5rem; }
   color: var(--muted); border-radius: 4px;
 }
 
+.project-card.featured { grid-column: 1 / -1; border-color: rgba(79,195,247,0.3); background: linear-gradient(135deg, #112240 0%, #16305a 100%); }
+.feat-badge { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--navy); background: var(--accent); padding: 3px 10px; border-radius: 100px; align-self: flex-start; }
+.ai-badge { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(255,201,71,0.35); padding: 2px 8px; border-radius: 100px; }
+.feat-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.feat-cols h4 { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; margin-bottom: 0.4rem; }
+@media (max-width: 700px) { .feat-cols { grid-template-columns: 1fr; } }
+
 /* UPWORK TIPS */
 .tips-grid {
   display: grid;
@@ -339,7 +347,7 @@ footer {
     <li><a href="#skills">Skills</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
-    <li><a href="#getwork">Get Work</a></li>
+    <li><a href="#services">Services</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
@@ -348,7 +356,7 @@ footer {
 <section class="hero">
   <p class="hero-eyebrow">// Available for freelance & full-time</p>
   <h1>Full Stack<br/><em>Developer</em></h1>
-  <p class="hero-sub">6+ years building web applications, APIs, mobile apps, and e-commerce platforms. From Laravel backends to React Native apps — I ship complete products.</p>
+  <p class="hero-sub">8+ years building Laravel and React applications, including AI-powered features such as image recognition, voice generation and automated content pipelines. From multi-tenant SaaS and the servers it runs on to React Native apps — I ship complete products.</p>
   <div class="hero-tags">
     <span class="tag">Laravel</span>
     <span class="tag">PHP</span>
@@ -360,6 +368,9 @@ footer {
     <span class="tag">Linux Server</span>
     <span class="tag">MySQL</span>
     <span class="tag">WebSockets</span>
+    <span class="tag">Multi-Tenant SaaS</span>
+    <span class="tag">Google Gemini</span>
+    <span class="tag">ElevenLabs</span>
   </div>
   <div class="cta-row">
     <a href="mailto:gurindersarai1992@gmail.com" class="btn-primary">Hire Me</a>
@@ -367,7 +378,7 @@ footer {
   </div>
   <div class="hero-stats">
     <div>
-      <div class="stat-num">6+</div>
+      <div class="stat-num">8+</div>
       <div class="stat-label">Years Experience</div>
     </div>
     <div>
@@ -379,7 +390,7 @@ footer {
       <div class="stat-label">Companies</div>
     </div>
     <div>
-      <div class="stat-num">15+</div>
+      <div class="stat-num">20+</div>
       <div class="stat-label">Technologies</div>
     </div>
   </div>
@@ -394,17 +405,19 @@ footer {
       <div class="skill-card">
         <div class="skill-card-title">Backend</div>
         <div class="skill-pills">
-          <span class="skill-pill">PHP</span><span class="skill-pill">Laravel</span>
+          <span class="skill-pill">PHP</span><span class="skill-pill">Laravel 12</span>
           <span class="skill-pill">CodeIgniter</span><span class="skill-pill">OpenCart</span>
           <span class="skill-pill">Bagisto</span><span class="skill-pill">WordPress</span>
           <span class="skill-pill">Joomla</span><span class="skill-pill">REST API</span>
-          <span class="skill-pill">JWT</span><span class="skill-pill">WebSockets</span>
+          <span class="skill-pill">JWT</span><span class="skill-pill">Multi-Guard Auth</span>
+          <span class="skill-pill">Multi-Tenancy</span><span class="skill-pill">Queues &amp; Jobs</span>
+          <span class="skill-pill">Payment Gateways</span>
         </div>
       </div>
       <div class="skill-card">
         <div class="skill-card-title">Frontend</div>
         <div class="skill-pills">
-          <span class="skill-pill">ReactJS</span><span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">ReactJS</span><span class="skill-pill">Inertia.js</span><span class="skill-pill">JavaScript</span>
           <span class="skill-pill">jQuery</span><span class="skill-pill">HTML5</span>
           <span class="skill-pill">CSS3</span><span class="skill-pill">Bootstrap</span>
           <span class="skill-pill">TailwindCSS</span><span class="skill-pill">Blade</span>
@@ -425,7 +438,26 @@ footer {
           <span class="skill-pill">MySQL</span><span class="skill-pill">Linux Server</span>
           <span class="skill-pill">Git / GitHub</span><span class="skill-pill">cPanel</span>
           <span class="skill-pill">SSL</span><span class="skill-pill">Cron Jobs</span>
-          <span class="skill-pill">Deployment</span><span class="skill-pill">MVC</span>
+          <span class="skill-pill">Ubuntu VPS Setup</span><span class="skill-pill">DNS &amp; Wildcard Subdomains</span>
+          <span class="skill-pill">Database-per-Tenant</span><span class="skill-pill">Deployment</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Real-Time</div>
+        <div class="skill-pills">
+          <span class="skill-pill">WebSockets</span><span class="skill-pill">Laravel Broadcasting</span>
+          <span class="skill-pill">Laravel Echo</span><span class="skill-pill">Pusher</span>
+          <span class="skill-pill">Socket.io</span><span class="skill-pill">Live Chat</span>
+          <span class="skill-pill">Presence Channels</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">AI Integration</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Google Gemini</span><span class="skill-pill">Image Recognition</span>
+          <span class="skill-pill">AI Content Generation</span><span class="skill-pill">ElevenLabs Voice Cloning</span>
+          <span class="skill-pill">Text-to-Speech</span><span class="skill-pill">Automated AI Pipelines</span>
+          <span class="skill-pill">LLM APIs in Laravel</span>
         </div>
       </div>
     </div>
@@ -443,10 +475,12 @@ footer {
         <div class="exp-role">Full Stack Developer</div>
         <div class="exp-company">PillerSoft Technologies · Full-time</div>
         <ul class="exp-bullets">
-          <li>Built and maintained 13+ web projects — Laravel, CodeIgniter, OpenCart, Bagisto, Joomla, WordPress.</li>
-          <li>Developed REST APIs for mobile apps (React Native) and third-party integrations.</li>
-          <li>Managed Linux servers: SSL, deployments, cron jobs, performance tuning.</li>
-          <li>Delivered full-stack on projects: Flash, Gijima, SYA, Vaye, IPHC, Artisan, Camperkitz, djambo, batizzy, m.impot, safenest, toptier, pillersoft_admin.</li>
+          <li>Built First Ten Minutes, a multi-tenant SaaS on Laravel 12 with automatic subdomain and separate database provisioning per organisation, a React Native app, and a self-built Ubuntu VPS stack.</li>
+          <li>Integrated AI features into client products: Google Gemini image recognition and content generation, ElevenLabs voice cloning and text-to-speech.</li>
+          <li>Own end-to-end delivery on 13+ client products — backend, admin panel, REST API layer and deployment — on Laravel, CodeIgniter, OpenCart, Bagisto, Joomla and WordPress.</li>
+          <li>Architected multi-guard authentication for admins, vendors, riders, professionals and end users in one codebase, and granular per-endpoint permission systems (20+ roles on one platform).</li>
+          <li>Built real-time chat and notification systems over WebSockets: messaging, presence, typing indicators, read receipts and live status updates.</li>
+          <li>Provision and administer Linux production servers: VPS setup, DNS, SSL, deployments, cron scheduling and performance tuning.</li>
         </ul>
       </div>
       <div class="exp-item">
@@ -455,7 +489,7 @@ footer {
         <div class="exp-company">Upwork · Remote</div>
         <ul class="exp-bullets">
           <li>Delivered diverse client projects with Laravel, OpenCart, CodeIgniter, and ReactJS.</li>
-          <li>Built React Native apps with Redux; integrated REST APIs end-to-end.</li>
+          <li>Built cross-platform mobile applications in React Native with Redux, integrated against custom Laravel API backends.</li>
         </ul>
       </div>
       <div class="exp-item">
@@ -486,6 +520,63 @@ footer {
     <h2 class="section-title">Projects</h2>
     <div class="projects-grid">
 
+      <div class="project-card featured">
+        <div class="project-top">
+          <span class="feat-badge">Featured · Multi-Tenant SaaS</span>
+          <a href="https://dev.firsttenminutes.com/" target="_blank" class="project-link">↗ Live</a>
+        </div>
+        <div class="project-name">First Ten Minutes — Emergency Readiness Platform</div>
+        <div class="project-desc">SaaS platform for emergency guidance, readiness training and quizzes, sold to organisations. Each organisation gets its own subdomain, its own database and its own feature set, all provisioned automatically. Built the full product and the server it runs on, solo.</div>
+        <div class="feat-cols">
+          <div>
+            <h4>Application</h4>
+            <ul class="exp-bullets">
+              <li>Tenant provisioned only after super-admin verification</li>
+              <li>Automatic subdomain (org.domain.com) and separate database per tenant</li>
+              <li>Per-organisation feature access control from the central admin</li>
+              <li>REST APIs powering the React Native app: guides, quizzes, readiness tracking</li>
+              <li>ElevenLabs voice cloning narrates each guide step, so users can listen instead of reading under stress</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Infrastructure</h4>
+            <ul class="exp-bullets">
+              <li>Ubuntu VPS configured from scratch: web server, PHP, MySQL</li>
+              <li>DNS management and wildcard subdomain routing</li>
+              <li>SSL covering the main domain and tenant subdomains</li>
+              <li>Tenant database creation, migrations and deployment</li>
+            </ul>
+          </div>
+        </div>
+        <div class="project-stack">
+          <span class="stack-tag">Laravel 12</span><span class="stack-tag">Multi-Tenancy</span><span class="stack-tag">React Native</span><span class="stack-tag">ElevenLabs</span><span class="stack-tag">MySQL</span><span class="stack-tag">Ubuntu</span><span class="stack-tag">DNS</span><span class="stack-tag">SSL</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">⌚</div>
+          <span class="ai-badge">AI</span>
+        </div>
+        <div class="project-name">Watchcare — AI Watch Identification</div>
+        <div class="project-desc">Users search for their watch or upload a photo, and Gemini identifies the model. The details are saved to their profile and they continue straight into a repair booking.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Laravel</span><span class="stack-tag">Gemini Vision</span><span class="stack-tag">MySQL</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-top">
+          <div class="project-icon">📰</div>
+          <span class="ai-badge">AI</span>
+        </div>
+        <div class="project-name">AI News Platform — Automated Publishing</div>
+        <div class="project-desc">Fully automated news site. Finds articles across the web, uses Gemini to summarise and rewrite them with credit to the original source, and generates new articles on configured topics. Topics and frequency are set in the admin panel; scheduled background jobs handle the rest.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Laravel</span><span class="stack-tag">Gemini</span><span class="stack-tag">Queues</span><span class="stack-tag">Scheduler</span>
+        </div>
+      </div>
+
       <div class="project-card">
         <div class="project-top">
           <div class="project-icon">📊</div>
@@ -504,9 +595,9 @@ footer {
           <a href="http://mathagijima.com/vendor/login" target="_blank" class="project-link">↗ Live</a>
         </div>
         <div class="project-name">Gijima — Event Food Delivery</div>
-        <div class="project-desc">Four-role system: Customer, Vendor, Delivery Boy, Admin — each with their own app/panel. Managed delivery and order workflows.</div>
+        <div class="project-desc">Four-sided marketplace for Customers, Vendors, Riders and Admins, each with its own panel and Laravel auth guard. Built the API layer, order routing and live dispatch tracking over WebSockets.</div>
         <div class="project-stack">
-          <span class="stack-tag">Laravel</span><span class="stack-tag">jQuery</span><span class="stack-tag">Bootstrap 5</span><span class="stack-tag">REST API</span>
+          <span class="stack-tag">Laravel</span><span class="stack-tag">Multi-Guard Auth</span><span class="stack-tag">WebSockets</span><span class="stack-tag">REST API</span>
         </div>
       </div>
 
@@ -516,9 +607,9 @@ footer {
           <a href="https://depannages.syaenterprise.com/admin/login" target="_blank" class="project-link">↗ Live</a>
         </div>
         <div class="project-name">SYA — Service Booking</div>
-        <div class="project-desc">Book plumbers, electricians, cleaners, mechanics. Real-time updates, professional management panel, and admin dashboard.</div>
+        <div class="project-desc">Marketplace for booking plumbers, electricians, cleaners and mechanics. Separate auth guards for customers, professionals and admins, with real-time job status updates pushed to both apps. Managed the production server.</div>
         <div class="project-stack">
-          <span class="stack-tag">Laravel</span><span class="stack-tag">Bootstrap 5</span><span class="stack-tag">REST API</span><span class="stack-tag">Linux</span>
+          <span class="stack-tag">Laravel</span><span class="stack-tag">Multi-Guard Auth</span><span class="stack-tag">WebSockets</span><span class="stack-tag">Linux</span>
         </div>
       </div>
 
@@ -528,7 +619,7 @@ footer {
           <a href="http://vaye.app" target="_blank" class="project-link">↗ Live</a>
         </div>
         <div class="project-name">Vaye — Property Platform</div>
-        <div class="project-desc">Buy/sell properties via app. Verificator and authenticator panels, full admin control over user data and listings.</div>
+        <div class="project-desc">Buy-and-sell property app with a three-panel back office (Admin, Verificator, Authenticator), each gated to its own workflow. Built all mobile APIs, the data model and the Linux deployment.</div>
         <div class="project-stack">
           <span class="stack-tag">Laravel</span><span class="stack-tag">MySQL</span><span class="stack-tag">Linux</span><span class="stack-tag">REST API</span>
         </div>
@@ -596,12 +687,28 @@ footer {
 </section>
 
 
+<!-- SERVICES -->
+<section id="services" style="background: rgba(17,34,64,0.4);">
+  <div class="section-inner">
+    <p class="section-label">// What I take on</p>
+    <h2 class="section-title">Services</h2>
+    <div class="tips-grid">
+      <div class="tip-card"><div class="tip-num">01 / SaaS</div><div class="tip-title">Multi-tenant products</div><div class="tip-text">Subdomain-per-customer, database-per-tenant isolation, onboarding and approval flows, and per-tenant feature control.</div></div>
+      <div class="tip-card"><div class="tip-num">02 / AI Features</div><div class="tip-title">AI inside your app</div><div class="tip-text">Gemini image recognition and content generation, ElevenLabs voice and text-to-speech, and automated AI content pipelines in Laravel.</div></div>
+      <div class="tip-card"><div class="tip-num">03 / Full Products</div><div class="tip-title">Marketplaces &amp; booking</div><div class="tip-text">Marketplaces, booking and delivery systems — database through to deployed admin panel and companion mobile app.</div></div>
+      <div class="tip-card"><div class="tip-num">04 / Real-Time</div><div class="tip-title">Chat, presence, tracking</div><div class="tip-text">Live chat, presence, notifications and status tracking over WebSockets, plus multi-guard Laravel auth for multi-sided platforms.</div></div>
+      <div class="tip-card"><div class="tip-num">05 / Servers</div><div class="tip-title">Ubuntu VPS from zero</div><div class="tip-text">Web server, PHP, MySQL, DNS, SSL and deployment, so your product has somewhere solid to live.</div></div>
+      <div class="tip-card"><div class="tip-num">06 / Rescue Work</div><div class="tip-title">Take over stalled code</div><div class="tip-text">Inherited Laravel / CodeIgniter codebases: debugging, refactoring, upgrading, adding features and stabilising production.</div></div>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section id="contact">
   <div class="section-inner">
     <p class="section-label">// Let's work together</p>
     <h2 class="section-title">Get in Touch</h2>
-    <p style="color: var(--muted); font-size: 15px; margin-bottom: 2rem; max-width: 480px;">Open to freelance projects, full-time roles, and remote work. Based in Punjab, India — willing to relocate.</p>
+    <p style="color: var(--muted); font-size: 15px; margin-bottom: 2rem; max-width: 480px;">Open to freelance, contract and full-time roles, and remote work. Based in Punjab, India — willing to relocate.</p>
     <div class="contact-grid">
       <a href="mailto:gurindersarai1992@gmail.com" class="contact-card">
         <span class="contact-icon">✉</span>
@@ -624,6 +731,20 @@ footer {
           <div class="contact-info-val">Punjab, India · Open to Relocation</div>
         </div>
       </div>
+      <a href="https://www.linkedin.com/in/gurindersarai/" target="_blank" class="contact-card">
+        <span class="contact-icon">in</span>
+        <div>
+          <div class="contact-info-label">LinkedIn</div>
+          <div class="contact-info-val">linkedin.com/in/gurindersarai</div>
+        </div>
+      </a>
+      <a href="https://github.com/gurindersarai" target="_blank" class="contact-card">
+        <span class="contact-icon">⌥</span>
+        <div>
+          <div class="contact-info-label">GitHub</div>
+          <div class="contact-info-val">github.com/gurindersarai</div>
+        </div>
+      </a>
     </div>
   </div>
 </section>
